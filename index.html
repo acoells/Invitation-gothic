@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undangan Pernikahan Palah & Essy</title>
 
-<!-- Google Fonts (Termasuk Gothic: UnifrakturMaguntia & Grenze Gotisch) -->
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Grenze+Gotisch:wght@400;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <!-- Meta Tags -->
@@ -21,6 +20,14 @@
 <meta property="og:image:height" content="600">
 
 <style>
+@font-face {
+  font-family: 'GothicalCustom';
+  src: url('Media/font/Gothical.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-body: #6d737c;
   --bg-primary: #6d737c;
@@ -30,11 +37,11 @@
   --accent-color: #222136;
   --accent-hover: #8d97ac;
   --border-color: #222136;
-  --font-handwriting: 'Caveat', 'Grenze Gotisch', Georgia, serif;
-  --font-comic-head: 'UnifrakturMaguntia', 'Grenze Gotisch', Georgia, serif;
-  --font-comic-body: 'Grenze Gotisch', Georgia, serif;
-  --font-gothic: 'UnifrakturMaguntia', 'Grenze Gotisch', Georgia, serif;
-  --font-gothic-readable: 'Grenze Gotisch', Georgia, serif;
+  --font-handwriting: 'GothicalCustom';
+  --font-comic-head: 'GothicalCustom';
+  --font-comic-body: 'GothicalCustom';
+  --font-gothic: 'GothicalCustom';
+  --font-gothic-readable: 'GothicalCustom';
   --comic-border: 3px solid var(--border-color);
   --comic-shadow: 4px 4px 0px var(--border-color);
   --comic-sketch-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
@@ -48,7 +55,7 @@
 }
 
 body {
-  font-family: var(--font-gothic-readable);
+  font-family: null, var(--font-gothic-readable);
   font-size: 17px;
   background-color: var(--bg-body);
   color: var(--text-color);
@@ -131,7 +138,7 @@ body {
 }
 
 .cover-sub-title {
-  font-family: var(--font-gothic-readable);
+  font-family: null, var(--font-gothic-readable);
   font-size: 38px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -141,7 +148,7 @@ body {
 }
 
 .cover-title-wedding {
-  font-family: var(--font-gothic);
+  font-family: null, var(--font-gothic);
   font-size: 52px;
   font-weight: 400;
   letter-spacing: 1px;
@@ -349,7 +356,7 @@ section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: var(--font-gothic-readable);
+  font-family: null, var(--font-gothic-readable);
   font-size: 15px;
   font-weight: 700;
   color: var(--text-color);
@@ -364,11 +371,11 @@ section {
 
 .verse-section { background-color: var(--bg-primary); }
 .section-icon { font-size: 24px; color: var(--accent-color); margin-bottom: 8px; }
-.verse-title { font-family: var(--font-gothic-readable); font-size: 32px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; color: var(--text-color); }
-.verse-text { font-family: var(--font-gothic-readable); font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--text-color); margin-bottom: 15px; }
+.verse-title { font-family: null, var(--font-gothic-readable); font-size: 32px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; color: var(--text-color); }
+.verse-text { font-family: null, var(--font-gothic-readable); font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--text-color); margin-bottom: 15px; }
 
 .gallery-section-title {
-  font-family: var(--font-gothic);
+  font-family: null, var(--font-gothic);
   font-size: 36px;
   letter-spacing: 1px;
   color: var(--text-color);
@@ -571,7 +578,7 @@ section {
 }
 .btn-audio-play:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--border-color); }
 .audio-seek-container { flex-grow: 1; display: flex; flex-direction: column; gap: 4px; }
-.time-display { display: flex; justify-content: space-between; font-family: var(--font-gothic-readable); font-size: 14px; font-weight: bold; color: var(--text-color); }
+.time-display { display: flex; justify-content: space-between; font-family: null, var(--font-gothic-readable); font-size: 14px; font-weight: bold; color: var(--text-color); }
 
 input[type="range"].comic-slider {
   -webkit-appearance: none;
@@ -608,8 +615,8 @@ input[type="range"].comic-slider::-moz-range-thumb {
 .audio-controls-bottom { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .btn-audio-mute { background: none; border: none; color: var(--accent-color); font-size: 16px; cursor: pointer; }
 .volume-slider { width: 80px !important; }
-.song-title { font-family: var(--font-gothic-readable); font-size: 24px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent-color); margin-top: 10px; margin-bottom: 2px; }
-.song-author { font-family: var(--font-gothic-readable); font-size: 16px; color: var(--text-color); font-weight: 700; margin-bottom: 10px; }
+.song-title { font-family: null, var(--font-gothic-readable); font-size: 24px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent-color); margin-top: 10px; margin-bottom: 2px; }
+.song-author { font-family: null, var(--font-gothic-readable); font-size: 16px; color: var(--text-color); font-weight: 700; margin-bottom: 10px; }
 
 .profile-card {
   background-color: var(--bg-secondary);
@@ -648,8 +655,8 @@ input[type="range"].comic-slider::-moz-range-thumb {
 
 .animate-center { display: inline-block; transform-origin: center center; animation: shakeScale120 0.8s ease-in-out forwards; }
 .arch-image.animate-center { display: block; }
-.couple-name { font-family: var(--font-gothic); font-size: 36px; font-weight: 400; letter-spacing: 1px; margin-bottom: 8px; color: var(--text-color); }
-.parents-info { font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text-color); }
+.couple-name { font-family: null, var(--font-gothic); font-size: 36px; font-weight: 400; letter-spacing: 1px; margin-bottom: 8px; color: var(--text-color); }
+.parents-info { font-family: null, var(--font-gothic-readable); font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text-color); }
 
 .btn-action {
   display: inline-block;
@@ -658,7 +665,7 @@ input[type="range"].comic-slider::-moz-range-thumb {
   color: #ffffff;
   border: var(--comic-border);
   border-radius: var(--comic-sketch-radius);
-  font-family: var(--font-gothic);
+  font-family: null, var(--font-gothic);
   font-size: 20px;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -681,9 +688,9 @@ input[type="range"].comic-slider::-moz-range-thumb {
   border: var(--comic-border);
   box-shadow: var(--comic-shadow);
 }
-.event-title { font-family: var(--font-gothic); font-size: 38px; letter-spacing: 1px; color: var(--accent-color); }
+.event-title { font-family: null, var(--font-gothic); font-size: 38px; letter-spacing: 1px; color: var(--accent-color); }
 .event-date-big {
-  font-family: var(--font-gothic-readable);
+  font-family: null, var(--font-gothic-readable);
   font-size: 64px;
   font-weight: 700;
   color: var(--text-color);
@@ -693,9 +700,9 @@ input[type="range"].comic-slider::-moz-range-thumb {
   display: inline-block;
   will-change: transform;
 }
-.event-time { font-family: var(--font-gothic-readable); font-size: 17px; font-weight: bold; margin-bottom: 8px; }
+.event-time { font-family: null, var(--font-gothic-readable); font-size: 17px; font-weight: bold; margin-bottom: 8px; }
 .event-location {
-  font-family: var(--font-gothic-readable);
+  font-family: null, var(--font-gothic-readable);
   font-size: 16px;
   font-weight: 600;
   color: var(--text-color);
@@ -705,7 +712,7 @@ input[type="range"].comic-slider::-moz-range-thumb {
   will-change: transform;
 }
 
-.countdown-title { font-family: var(--font-gothic-readable); font-size: 30px; font-weight: 700; letter-spacing: 1px; color: var(--text-color); margin-bottom: 10px; }
+.countdown-title { font-family: null, var(--font-gothic-readable); font-size: 30px; font-weight: 700; letter-spacing: 1px; color: var(--text-color); margin-bottom: 10px; }
 .countdown { display: flex; justify-content: center; gap: 10px; margin: 10px 0 20px 0; }
 .time-box {
   background: var(--bg-secondary);
@@ -716,8 +723,8 @@ input[type="range"].comic-slider::-moz-range-thumb {
   box-shadow: 3px 3px 0px var(--border-color);
 }
 .time-box span { display: block; }
-.time-box .num { font-family: var(--font-gothic-readable); font-size: 28px; font-weight: 700; color: var(--accent-color); line-height: 1; }
-.time-box .label { font-family: var(--font-gothic-readable); font-size: 14px; font-weight: bold; color: var(--text-color); text-transform: uppercase; }
+.time-box .num { font-family: null, var(--font-gothic-readable); font-size: 28px; font-weight: 700; color: var(--accent-color); line-height: 1; }
+.time-box .label { font-family: null, var(--font-gothic-readable); font-size: 14px; font-weight: bold; color: var(--text-color); text-transform: uppercase; }
 
 .gift-box {
   background: var(--bg-secondary);
@@ -729,9 +736,9 @@ input[type="range"].comic-slider::-moz-range-thumb {
   transition: all 0.3s ease;
 }
 .hidden { display: none !important; }
-.bank-name { font-family: var(--font-gothic-readable); font-weight: bold; font-size: 20px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.bank-name { font-family: null, var(--font-gothic-readable); font-weight: bold; font-size: 20px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .bca-logo-icon { color: #0066ae; font-size: 18px; }
-.account-number { font-family: monospace; font-size: 18px; font-weight: bold; letter-spacing: 1px; margin: 8px 0; }
+.account-number { font-family: null, var(--font-gothic-readable); font-size: 18px; font-weight: bold; letter-spacing: 1px; margin: 8px 0; }
 .account-item-wrapper { margin-bottom: 20px; }
 .account-item-wrapper:last-child { margin-bottom: 0; }
 
@@ -749,7 +756,7 @@ input[type="range"].comic-slider::-moz-range-thumb {
 .comic-input {
   width: 100%;
   padding: 10px 14px;
-  font-family: var(--font-gothic-readable);
+  font-family: null, var(--font-gothic-readable);
   font-size: 17px;
   color: var(--text-color);
   background-color: var(--bg-primary);
@@ -769,11 +776,11 @@ input[type="range"].comic-slider::-moz-range-thumb {
   box-shadow: 2px 2px 0px var(--border-color);
 }
 .comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-.comment-author { font-family: var(--font-gothic-readable); font-size: 20px; font-weight: 700; color: var(--accent-color); }
-.comment-badge { font-family: var(--font-gothic-readable); font-size: 13px; font-weight: bold; padding: 3px 8px; border-radius: 12px; border: 1px solid var(--border-color); }
+.comment-author { font-family: null, var(--font-gothic-readable); font-size: 20px; font-weight: 700; color: var(--accent-color); }
+.comment-badge { font-family: null, var(--font-gothic-readable); font-size: 13px; font-weight: bold; padding: 3px 8px; border-radius: 12px; border: 1px solid var(--border-color); }
 .badge-hadir { background-color: #d4edda; color: #155724; }
 .badge-tidak { background-color: #f8d7da; color: #721c24; }
-.comment-text { font-family: var(--font-gothic-readable); font-size: 16px; line-height: 1.4; color: var(--text-color); }
+.comment-text { font-family: null, var(--font-gothic-readable); font-size: 16px; line-height: 1.4; color: var(--text-color); }
 
 footer {
   width: 100%;
@@ -810,7 +817,7 @@ footer {
   z-index: 1;
 }
 .footer-text-area { position: relative; z-index: 2; width: 100%; padding: 20px 0 30px 0; display: flex; flex-direction: column; align-items: center; }
-.footer-text-thanks { font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text-color); margin-bottom: 12px; padding: 0 20px; max-width: 90%; }
+.footer-text-thanks { font-family: null, var(--font-gothic-readable); font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text-color); margin-bottom: 12px; padding: 0 20px; max-width: 90%; }
 .footer-title-gradient-bg {
   width: 100%;
   padding: 10px 0;
@@ -820,8 +827,8 @@ footer {
   justify-content: center;
   align-items: center;
 }
-.footer-title-names { font-family: var(--font-gothic); font-size: 40px; font-weight: 400; color: var(--text-color); letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(253, 245, 230, 0.8); }
-.footer-copyright { font-family: var(--font-gothic-readable); font-size: 14px; font-weight: bold; opacity: 0.8; color: var(--text-color); padding: 0 20px; z-index: 10; }
+.footer-title-names { font-family: null, var(--font-gothic); font-size: 40px; font-weight: 400; color: var(--text-color); letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(253, 245, 230, 0.8); }
+.footer-copyright { font-family: null, var(--font-gothic-readable); font-size: 14px; font-weight: bold; opacity: 0.8; color: var(--text-color); padding: 0 20px; z-index: 10; }
 </style>
 </head>
 <body>
@@ -1012,7 +1019,7 @@ footer {
       <div class="time-box"><span class="num" id="seconds">00</span><span class="label">Detik</span></div>
     </div>
 
-    <p style="font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; font-style: italic; margin-top: 20px;">
+    <p style="font-family: null, var(--font-gothic-readable); font-size: 16px; font-weight: 600; font-style: italic; margin-top: 20px;">
       "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."
     </p>
   </section>
@@ -1031,7 +1038,7 @@ footer {
           <i class="fa-solid fa-building-columns bca-logo-icon"></i> BANK BCA
         </div>
         <div class="account-number" id="account-1">3462440518</div>
-        <p style="font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Siti Aisyah</p>
+        <p style="font-family: null, var(--font-gothic-readable); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Siti Aisyah</p>
         <button class="btn-action" onclick="copyText('account-1')"><i class="fa-solid fa-copy"></i> Salin Rekening</button>
       </div>
 
@@ -1041,7 +1048,7 @@ footer {
           <i class="fa-solid fa-building-columns bca-logo-icon"></i> BANK BCA
         </div>
         <div class="account-number" id="account-2">0381570184</div>
-        <p style="font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Nurpallah</p>
+        <p style="font-family: null, var(--font-gothic-readable); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Nurpallah</p>
         <button class="btn-action" onclick="copyText('account-2')"><i class="fa-solid fa-copy"></i> Salin Rekening</button>
       </div>
     </div>
