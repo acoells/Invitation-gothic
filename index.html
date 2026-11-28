@@ -848,6 +848,20 @@ footer {
 }
 .footer-title-names { font-family: var(--font-heading); font-size: 40px; font-weight: 400; color: var(--text-color); letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(253, 245, 230, 0.8); }
 .footer-copyright { font-family: var(--font-paragraph); font-size: 14px; font-weight: bold; opacity: 0.8; color: var(--text-color); padding: 0 20px; z-index: 10; }
+
+/* ========== Canvas Awan Realistis Bagian Bawah Layar ========== */
+#bottom-cloud-canvas {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  height: 170px;
+  pointer-events: none;
+  z-index: 95;
+  display: block;
+}
 </style>
 </head>
 <body>
@@ -1119,6 +1133,9 @@ footer {
 
 </div>
 
+<!-- Canvas Awan Realistis di Bagian Bawah Layar (Opacity 75%) -->
+<canvas id="bottom-cloud-canvas" aria-hidden="true"></canvas>
+
 <!-- Lightbox Modal -->
 <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Galeri foto">
   <button type="button" class="lightbox-close" aria-label="Tutup" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
@@ -1164,7 +1181,6 @@ function preloadAndMonitorImages() {
     img.src = url;
   });
 
-  // Fallback: jangan menunggu selamanya jika ada gambar yang gagal dimuat.
   setTimeout(finish, 4000);
 }
 
@@ -1458,17 +1474,167 @@ if (rsvpForm) {
   });
 }
 
+/* ========== Efek Awan Realistis Canvas Bagian Bawah Layar (Opacity 75%) ========== */
+function initBottomClouds() {
+  const canvas = document.getElementById('bottom-cloud-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const CLOUD_OPACITY = 0.75; // Transparansi default tepat 75%
+  const CLOUD_COUNT = 11;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width || Math.min(window.innerWidth, 420);
+    height = rect.height || 170;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // Membuat sprite awan volumetrik prosedural menggunakan offscreen canvas
+  function createCloudSprite(seed) {
+    const offscreen = document.createElement('canvas');
+    const sW = 340;
+    const sH = 170;
+    offscreen.width = sW;
+    offscreen.height = sH;
+    const oCtx = offscreen.getContext('2d');
+
+    const puffs = [];
+    const puffCount = 18 + (seed % 7);
+
+    // Lapisan bayangan dasar awan (nuansa abu-abu lembut sesuai tema gothic/silver)
+    for (let i = 0; i < puffCount; i++) {
+      const t = i / (puffCount - 1);
+      const x = 55 + t * 230 + Math.sin(seed * 3 + i * 1.9) * 14;
+      const arch = Math.sin(t * Math.PI);
+      const y = 108 - arch * 26 + Math.cos(seed + i * 2.3) * 8;
+      const r = 28 + arch * 24 + ((i * 13 + seed) % 12);
+      puffs.push({ x, y, r, layer: 'shadow' });
+    }
+
+    // Lapisan tubuh utama awan putih lembut
+    for (let i = 0; i < puffCount + 4; i++) {
+      const t = i / (puffCount + 3);
+      const x = 48 + t * 244 + Math.cos(seed * 2 + i * 1.7) * 16;
+      const arch = Math.sin(t * Math.PI);
+      const y = 96 - arch * 34 + Math.sin(seed + i * 2.1) * 10;
+      const r = 26 + arch * 28 + ((i * 17 + seed) % 14);
+      puffs.push({ x, y, r, layer: 'body' });
+    }
+
+    // Lapisan highlight puncak awan
+    for (let i = 0; i < 10; i++) {
+      const t = (i + 1) / 11;
+      const x = 75 + t * 190 + Math.sin(seed + i * 2.5) * 12;
+      const arch = Math.sin(t * Math.PI);
+      const y = 82 - arch * 36;
+      const r = 20 + arch * 20;
+      puffs.push({ x, y, r, layer: 'highlight' });
+    }
+
+    puffs.forEach(p => {
+      const grad = oCtx.createRadialGradient(p.x, p.y - p.r * 0.15, p.r * 0.08, p.x, p.y, p.r);
+      if (p.layer === 'shadow') {
+        grad.addColorStop(0, 'rgba(205, 212, 224, 0.34)');
+        grad.addColorStop(0.6, 'rgba(185, 194, 210, 0.16)');
+        grad.addColorStop(1, 'rgba(185, 194, 210, 0)');
+      } else if (p.layer === 'body') {
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+        grad.addColorStop(0.55, 'rgba(245, 248, 252, 0.28)');
+        grad.addColorStop(1, 'rgba(245, 248, 252, 0)');
+      } else {
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.65)');
+        grad.addColorStop(0.5, 'rgba(255, 255, 255, 0.22)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      }
+      oCtx.fillStyle = grad;
+      oCtx.beginPath();
+      oCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      oCtx.fill();
+    });
+
+    // Haluskan tepi bawah awan agar menyatu mulus dengan bagian bawah layar
+    oCtx.globalCompositeOperation = 'destination-out';
+    const bottomFade = oCtx.createLinearGradient(0, sH * 0.72, 0, sH);
+    bottomFade.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    bottomFade.addColorStop(1, 'rgba(0, 0, 0, 0.55)');
+    oCtx.fillStyle = bottomFade;
+    oCtx.fillRect(0, sH * 0.72, sW, sH * 0.28);
+    oCtx.globalCompositeOperation = 'source-over';
+
+    return offscreen;
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas, { passive: true });
+
+  const sprites = [0, 1, 2, 3, 4].map(seed => createCloudSprite(seed));
+  const clouds = [];
+
+  for (let i = 0; i < CLOUD_COUNT; i++) {
+    const depth = 0.45 + (i / CLOUD_COUNT) * 0.65; // Parallax kedalaman
+    const scale = 0.55 + depth * 0.55;
+    const sprite = sprites[i % sprites.length];
+    const cW = sprite.width * scale;
+    const cH = sprite.height * scale;
+
+    clouds.push({
+      sprite,
+      x: (i / CLOUD_COUNT) * (width + cW) - cW * 0.5,
+      y: height - cH * (0.62 + (i % 3) * 0.14),
+      w: cW,
+      h: cH,
+      speed: (0.18 + depth * 0.32), // Bergerak lembut dari kiri ke kanan
+      depthAlpha: 0.7 + depth * 0.3
+    });
+  }
+
+  function animateClouds() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Kabut tipis di tepi paling bawah agar transisi awan ke dasar layar terasa natural
+    const mistGrad = ctx.createLinearGradient(0, height * 0.55, 0, height);
+    mistGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    mistGrad.addColorStop(1, `rgba(235, 240, 248, ${0.22 * CLOUD_OPACITY})`);
+    ctx.fillStyle = mistGrad;
+    ctx.fillRect(0, height * 0.55, width, height * 0.45);
+
+    for (let i = 0; i < clouds.length; i++) {
+      const c = clouds[i];
+      c.x += c.speed;
+
+      if (c.x > width + 20) {
+        c.x = -c.w - 20;
+      }
+
+      ctx.globalAlpha = CLOUD_OPACITY * c.depthAlpha;
+      ctx.drawImage(c.sprite, c.x, c.y, c.w, c.h);
+    }
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateClouds);
+  }
+
+  requestAnimationFrame(animateClouds);
+}
+
 /* ========== Inisialisasi satu kali saat DOM siap ========== */
 document.addEventListener('DOMContentLoaded', () => {
   preloadAndMonitorImages();
   setupAnimTargets();
   changeVolume();
+  initBottomClouds();
 
   const galleryGrid = document.getElementById('gallery-grid');
   if (galleryGrid) {
     const originalImgs = [...galleryGrid.querySelectorAll('img')];
     galleryImages = originalImgs.map(img => img.src);
-    // Duplikat gambar agar marquee bisa berputar mulus tanpa celah.
     originalImgs.forEach((img, index) => {
       const clone = img.cloneNode(true);
       clone.onclick = () => openLightbox(index);
