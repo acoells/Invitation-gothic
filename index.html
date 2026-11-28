@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undangan Pernikahan Palah & Essy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23222136' d='M12 21s-8-5.5-10-10C.5 7 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23.5 7 22 11c-2 4.5-10 10-10 10z'/%3E%3C/svg%3E">
 
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -21,8 +22,16 @@
 
 <style>
 @font-face {
-  font-family: 'GothicalCustom';
-  src: url('Media/fonts/Gothical.ttf') format('truetype');
+  font-family: 'SingleGhostFont';
+  src: url('Media/fonts/SingleGhost.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MetalGothicFont';
+  src: url('Media/fonts/MetalGothic.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -32,16 +41,12 @@
   --bg-body: #6d737c;
   --bg-primary: #6d737c;
   --bg-secondary: #8d97ac;
-  --card-bg: #6d737c;
   --text-color: #000000;
   --accent-color: #222136;
   --accent-hover: #8d97ac;
   --border-color: #222136;
-  --font-handwriting: 'GothicalCustom', Georgia, serif;
-  --font-comic-head: 'GothicalCustom', Georgia, serif;
-  --font-comic-body: 'GothicalCustom', Georgia, serif;
-  --font-gothic: 'GothicalCustom', Georgia, serif;
-  --font-gothic-readable: 'GothicalCustom', Georgia, serif;
+  --font-heading: 'SingleGhostFont';
+  --font-paragraph: 'MetalGothicFont';
   --comic-border: 3px solid var(--border-color);
   --comic-shadow: 4px 4px 0px var(--border-color);
   --comic-sketch-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
@@ -54,22 +59,30 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+p {
+  font-family: var(--font-paragraph);
+}
+
 body {
-  font-family: var(--font-gothic-readable);
+  font-family: var(--font-paragraph);
   font-size: 17px;
   background-color: var(--bg-body);
   color: var(--text-color);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
   overflow-x: hidden;
-  max-width: 100%;
 }
 
 .mobile-container {
   width: 100%;
   max-width: 420px;
+  margin: 0 auto;
   background-color: var(--bg-primary);
   box-shadow: 0 10px 30px rgba(92, 61, 46, 0.2);
   position: relative;
@@ -78,12 +91,17 @@ body {
   border-right: var(--comic-border);
 }
 
+section[id] {
+  scroll-margin-top: 60px;
+}
+
 .cover-welcome-section {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -138,7 +156,7 @@ body {
 }
 
 .cover-sub-title {
-  font-family: var(--font-gothic-readable);
+  font-family: var(--font-heading);
   font-size: 38px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -148,7 +166,7 @@ body {
 }
 
 .cover-title-wedding {
-  font-family: var(--font-gothic);
+  font-family: var(--font-heading);
   font-size: 52px;
   font-weight: 400;
   letter-spacing: 1px;
@@ -163,7 +181,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-gothic-readable);
+  font-family: var(--font-paragraph);
   color: var(--text-color);
   font-size: 16px;
   font-weight: bold;
@@ -342,7 +360,7 @@ section {
   display: flex;
   justify-content: space-around;
   z-index: 900;
-  transition: top 0.2s ease, position 0.2s ease;
+  transition: top 0.2s ease;
 }
 
 .hero-overlay.is-fixed {
@@ -357,7 +375,7 @@ section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: var(--font-gothic-readable);
+  font-family: var(--font-paragraph);
   font-size: 15px;
   font-weight: 700;
   color: var(--text-color);
@@ -370,13 +388,12 @@ section {
   color: var(--accent-color);
 }
 
-.verse-section { background-color: var(--bg-primary); }
 .section-icon { font-size: 24px; color: var(--accent-color); margin-bottom: 8px; }
-.verse-title { font-family: var(--font-gothic-readable); font-size: 32px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; color: var(--text-color); }
-.verse-text { font-family: var(--font-gothic-readable); font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--text-color); margin-bottom: 15px; }
+.verse-title { font-family: var(--font-heading); font-size: 32px; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; color: var(--text-color); }
+.verse-text { font-family: var(--font-paragraph); font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--text-color); margin-bottom: 15px; }
 
 .gallery-section-title {
-  font-family: var(--font-gothic);
+  font-family: var(--font-heading);
   font-size: 36px;
   letter-spacing: 1px;
   color: var(--text-color);
@@ -498,6 +515,7 @@ section {
   left: 0;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   background-color: rgba(0, 0, 0, 0.9);
   z-index: 10000;
   justify-content: center;
@@ -537,13 +555,14 @@ section {
   border-radius: 50%;
   font-size: 20px;
   cursor: pointer;
-  display: flex;
+  display: none;
   justify-content: center;
   align-items: center;
   box-shadow: 2px 2px 0px var(--border-color);
   z-index: 10001;
   transition: all 0.2s ease;
 }
+.lightbox-modal.gallery-mode .lightbox-btn { display: flex; }
 .lightbox-btn:active { transform: translateY(-50%) scale(0.9); }
 .lightbox-prev { left: 15px; }
 .lightbox-next { right: 15px; }
@@ -578,8 +597,8 @@ section {
   transition: all 0.2s ease;
 }
 .btn-audio-play:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--border-color); }
-.audio-seek-container { flex-grow: 1; display: flex; flex-direction: column; gap: 4px; }
-.time-display { display: flex; justify-content: space-between; font-family: var(--font-gothic-readable); font-size: 14px; font-weight: bold; color: var(--text-color); }
+.audio-seek-container { flex-grow: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.time-display { display: flex; justify-content: space-between; font-family: var(--font-paragraph); font-size: 14px; font-weight: bold; color: var(--text-color); }
 
 input[type="range"].comic-slider {
   -webkit-appearance: none;
@@ -614,10 +633,10 @@ input[type="range"].comic-slider::-moz-range-thumb {
 }
 
 .audio-controls-bottom { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-.btn-audio-mute { background: none; border: none; color: var(--accent-color); font-size: 16px; cursor: pointer; }
+.btn-audio-mute { background: none; border: none; color: var(--accent-color); font-size: 16px; cursor: pointer; padding: 6px; }
 .volume-slider { width: 80px !important; }
-.song-title { font-family: var(--font-gothic-readable); font-size: 24px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent-color); margin-top: 10px; margin-bottom: 2px; }
-.song-author { font-family: var(--font-gothic-readable); font-size: 16px; color: var(--text-color); font-weight: 700; margin-bottom: 10px; }
+.song-title { font-family: var(--font-paragraph); font-size: 24px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent-color); margin-top: 10px; margin-bottom: 2px; }
+.song-author { font-family: var(--font-paragraph); font-size: 16px; color: var(--text-color); font-weight: 700; margin-bottom: 10px; }
 
 .profile-card {
   background-color: var(--bg-secondary);
@@ -656,8 +675,8 @@ input[type="range"].comic-slider::-moz-range-thumb {
 
 .animate-center { display: inline-block; transform-origin: center center; animation: shakeScale120 0.8s ease-in-out forwards; }
 .arch-image.animate-center { display: block; }
-.couple-name { font-family: var(--font-gothic); font-size: 36px; font-weight: 400; letter-spacing: 1px; margin-bottom: 8px; color: var(--text-color); }
-.parents-info { font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text-color); }
+.couple-name { font-family: var(--font-heading); font-size: 36px; font-weight: 400; letter-spacing: 1px; margin-bottom: 8px; color: var(--text-color); }
+.parents-info { font-family: var(--font-paragraph); font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text-color); }
 
 .btn-action {
   display: inline-block;
@@ -666,7 +685,7 @@ input[type="range"].comic-slider::-moz-range-thumb {
   color: #ffffff;
   border: var(--comic-border);
   border-radius: var(--comic-sketch-radius);
-  font-family: var(--font-gothic);
+  font-family: var(--font-heading);
   font-size: 20px;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -689,9 +708,9 @@ input[type="range"].comic-slider::-moz-range-thumb {
   border: var(--comic-border);
   box-shadow: var(--comic-shadow);
 }
-.event-title { font-family: var(--font-gothic); font-size: 38px; letter-spacing: 1px; color: var(--accent-color); }
+.event-title { font-family: var(--font-heading); font-size: 38px; letter-spacing: 1px; color: var(--accent-color); }
 .event-date-big {
-  font-family: var(--font-gothic-readable);
+  font-family: var(--font-paragraph);
   font-size: 64px;
   font-weight: 700;
   color: var(--text-color);
@@ -699,21 +718,19 @@ input[type="range"].comic-slider::-moz-range-thumb {
   margin: 10px 0;
   text-shadow: 3px 3px 0px #6d737c;
   display: inline-block;
-  will-change: transform;
 }
-.event-time { font-family: var(--font-gothic-readable); font-size: 17px; font-weight: bold; margin-bottom: 8px; }
+.event-time { font-family: var(--font-paragraph); font-size: 17px; font-weight: bold; margin-bottom: 8px; }
 .event-location {
-  font-family: var(--font-gothic-readable);
+  font-family: var(--font-paragraph);
   font-size: 16px;
   font-weight: 600;
   color: var(--text-color);
   margin-bottom: 18px;
   line-height: 1.4;
   display: block;
-  will-change: transform;
 }
 
-.countdown-title { font-family: var(--font-gothic-readable); font-size: 30px; font-weight: 700; letter-spacing: 1px; color: var(--text-color); margin-bottom: 10px; }
+.countdown-title { font-family: var(--font-heading); font-size: 30px; font-weight: 700; letter-spacing: 1px; color: var(--text-color); margin-bottom: 10px; }
 .countdown { display: flex; justify-content: center; gap: 10px; margin: 10px 0 20px 0; }
 .time-box {
   background: var(--bg-secondary);
@@ -724,8 +741,8 @@ input[type="range"].comic-slider::-moz-range-thumb {
   box-shadow: 3px 3px 0px var(--border-color);
 }
 .time-box span { display: block; }
-.time-box .num { font-family: var(--font-gothic-readable); font-size: 28px; font-weight: 700; color: var(--accent-color); line-height: 1; }
-.time-box .label { font-family: var(--font-gothic-readable); font-size: 14px; font-weight: bold; color: var(--text-color); text-transform: uppercase; }
+.time-box .num { font-family: var(--font-paragraph); font-size: 28px; font-weight: 700; color: var(--accent-color); line-height: 1; }
+.time-box .label { font-family: var(--font-paragraph); font-size: 14px; font-weight: bold; color: var(--text-color); text-transform: uppercase; }
 
 .gift-box {
   background: var(--bg-secondary);
@@ -737,9 +754,9 @@ input[type="range"].comic-slider::-moz-range-thumb {
   transition: all 0.3s ease;
 }
 .hidden { display: none !important; }
-.bank-name { font-family: var(--font-gothic-readable); font-weight: bold; font-size: 20px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.bank-name { font-family: var(--font-paragraph); font-weight: bold; font-size: 20px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .bca-logo-icon { color: #0066ae; font-size: 18px; }
-.account-number { font-family: var(--font-gothic-readable); font-size: 18px; font-weight: bold; letter-spacing: 1px; margin: 8px 0; }
+.account-number { font-family: var(--font-paragraph); font-size: 18px; font-weight: bold; letter-spacing: 1px; margin: 8px 0; }
 .account-item-wrapper { margin-bottom: 20px; }
 .account-item-wrapper:last-child { margin-bottom: 0; }
 
@@ -757,13 +774,14 @@ input[type="range"].comic-slider::-moz-range-thumb {
 .comic-input {
   width: 100%;
   padding: 10px 14px;
-  font-family: var(--font-gothic-readable);
+  font-family: var(--font-paragraph);
   font-size: 17px;
   color: var(--text-color);
   background-color: var(--bg-primary);
   border: 2px solid var(--border-color);
   border-radius: 10px;
   outline: none;
+  min-width: 0;
 }
 .comic-input:focus { border-color: var(--accent-color); box-shadow: 2px 2px 0px var(--border-color); }
 
@@ -776,12 +794,12 @@ input[type="range"].comic-slider::-moz-range-thumb {
   text-align: left;
   box-shadow: 2px 2px 0px var(--border-color);
 }
-.comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-.comment-author { font-family: var(--font-gothic-readable); font-size: 20px; font-weight: 700; color: var(--accent-color); }
-.comment-badge { font-family: var(--font-gothic-readable); font-size: 13px; font-weight: bold; padding: 3px 8px; border-radius: 12px; border: 1px solid var(--border-color); }
+.comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+.comment-author { font-family: var(--font-paragraph); font-size: 20px; font-weight: 700; color: var(--accent-color); }
+.comment-badge { font-family: var(--font-paragraph); font-size: 13px; font-weight: bold; padding: 3px 8px; border-radius: 12px; border: 1px solid var(--border-color); white-space: nowrap; }
 .badge-hadir { background-color: #d4edda; color: #155724; }
 .badge-tidak { background-color: #f8d7da; color: #721c24; }
-.comment-text { font-family: var(--font-gothic-readable); font-size: 16px; line-height: 1.4; color: var(--text-color); }
+.comment-text { font-family: var(--font-paragraph); font-size: 16px; line-height: 1.4; color: var(--text-color); }
 
 footer {
   width: 100%;
@@ -818,7 +836,7 @@ footer {
   z-index: 1;
 }
 .footer-text-area { position: relative; z-index: 2; width: 100%; padding: 20px 0 30px 0; display: flex; flex-direction: column; align-items: center; }
-.footer-text-thanks { font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text-color); margin-bottom: 12px; padding: 0 20px; max-width: 90%; }
+.footer-text-thanks { font-family: var(--font-paragraph); font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--text-color); margin-bottom: 12px; padding: 0 20px; max-width: 90%; }
 .footer-title-gradient-bg {
   width: 100%;
   padding: 10px 0;
@@ -828,8 +846,8 @@ footer {
   justify-content: center;
   align-items: center;
 }
-.footer-title-names { font-family: var(--font-gothic); font-size: 40px; font-weight: 400; color: var(--text-color); letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(253, 245, 230, 0.8); }
-.footer-copyright { font-family: var(--font-gothic-readable); font-size: 14px; font-weight: bold; opacity: 0.8; color: var(--text-color); padding: 0 20px; z-index: 10; }
+.footer-title-names { font-family: var(--font-heading); font-size: 40px; font-weight: 400; color: var(--text-color); letter-spacing: 1px; text-shadow: 2px 2px 0px rgba(253, 245, 230, 0.8); }
+.footer-copyright { font-family: var(--font-paragraph); font-size: 14px; font-weight: bold; opacity: 0.8; color: var(--text-color); padding: 0 20px; z-index: 10; }
 </style>
 </head>
 <body>
@@ -856,7 +874,7 @@ footer {
 
 <div class="mobile-container">
 
-  <div class="pollen-container">
+  <div class="pollen-container" aria-hidden="true">
     <i class="fa-solid fa-heart pollen pollen-3px"></i>
     <i class="fa-solid fa-heart pollen pollen-9px"></i>
     <i class="fa-solid fa-heart pollen pollen-5px"></i>
@@ -877,7 +895,8 @@ footer {
     </div>
   </section>
 
-  <section class="verse-section">
+  <!-- Ayat Pembuka & Galeri -->
+  <section>
     <div class="section-icon"><i class="fa-solid fa-heart"></i></div>
     <h2 class="verse-title">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</h2>
     <p class="verse-text">
@@ -905,11 +924,11 @@ footer {
       <audio id="main-audio" src="Media/audio/ost.mp3" loop></audio>
 
       <div class="audio-controls-top">
-        <button class="btn-audio-play" id="audio-play-btn" onclick="togglePlayAudio()">
+        <button type="button" class="btn-audio-play" id="audio-play-btn" aria-label="Putar atau jeda musik" onclick="togglePlayAudio()">
           <i class="fa-solid fa-play" id="audio-play-icon"></i>
         </button>
         <div class="audio-seek-container">
-          <input type="range" id="audio-seek" class="comic-slider" value="0" min="0" max="100" oninput="seekAudio()">
+          <input type="range" id="audio-seek" class="comic-slider" value="0" min="0" max="100" oninput="seekAudio()" aria-label="Posisi lagu">
           <div class="time-display">
             <span id="current-time">00:00</span>
             <span id="duration-time">00:00</span>
@@ -918,20 +937,20 @@ footer {
       </div>
 
       <div class="audio-controls-bottom">
-        <button class="btn-audio-mute" id="audio-mute-btn" onclick="toggleMuteAudio()">
+        <button type="button" class="btn-audio-mute" id="audio-mute-btn" aria-label="Bisukan atau nyalakan suara" onclick="toggleMuteAudio()">
           <i class="fa-solid fa-volume-high" id="audio-volume-icon"></i>
         </button>
-        <input type="range" id="audio-volume" class="comic-slider volume-slider" value="100" min="0" max="100" oninput="changeVolume()">
+        <input type="range" id="audio-volume" class="comic-slider volume-slider" value="100" min="0" max="100" oninput="changeVolume()" aria-label="Volume">
       </div>
     </div>
 
-    <p class="song-title">" Stand My Ground "</p>
+    <p class="song-title">"Stand My Ground"</p>
     <p class="song-author">Within Temptation</p>
   </section>
 
   <!-- Mempelai -->
   <section id="couple">
-    <div class="profile-card card-female">
+    <div class="profile-card">
       <div class="section-icon"><i class="fa-solid fa-venus gender-wiggle"></i></div>
       <div class="arch-image animate-target">
         <img src="Media/Images/Essy.webp" alt="Mempelai Wanita">
@@ -943,7 +962,7 @@ footer {
       </p>
     </div>
 
-    <div class="profile-card card-male">
+    <div class="profile-card">
       <div class="section-icon"><i class="fa-solid fa-mars gender-wiggle"></i></div>
       <div class="arch-image animate-target">
         <img src="Media/Images/Palah.webp" alt="Mempelai Pria">
@@ -966,7 +985,7 @@ footer {
       <p class="event-location">
         Kp. Pasir Angin, RT 02/RW 03, Desa Mekarwangi, Kec. Warungkondang, Kab. Cianjur.
       </p>
-      <a href="https://maps.app.goo.gl/EJYXFPq2gcHMnTge7" target="_blank" class="btn-action"><i class="fa-solid fa-map-location-dot"></i> Google Maps</a>
+      <a href="https://maps.app.goo.gl/EJYXFPq2gcHMnTge7" target="_blank" rel="noopener" class="btn-action"><i class="fa-solid fa-map-location-dot"></i> Google Maps</a>
     </div>
   </section>
 
@@ -980,7 +999,7 @@ footer {
       <p class="event-location">
         Kp. Pasir Angin, RT 02/RW 03, Desa Mekarwangi, Kec. Warungkondang, Kab. Cianjur.
       </p>
-      <a href="https://maps.app.goo.gl/EJYXFPq2gcHMnTge7" target="_blank" class="btn-action"><i class="fa-solid fa-map-location-dot"></i> Google Maps</a>
+      <a href="https://maps.app.goo.gl/EJYXFPq2gcHMnTge7" target="_blank" rel="noopener" class="btn-action"><i class="fa-solid fa-map-location-dot"></i> Google Maps</a>
     </div>
   </section>
 
@@ -989,7 +1008,7 @@ footer {
     <div class="arch-card">
       <div class="section-icon"><i class="fa-solid fa-location-dot"></i></div>
       <div class="event-title" style="font-size: 32px; margin-bottom: 10px;">Lokasi Acara</div>
-      <a href="https://maps.app.goo.gl/EJYXFPq2gcHMnTge7" target="_blank" class="btn-action" style="margin-bottom: 15px;">
+      <a href="https://maps.app.goo.gl/EJYXFPq2gcHMnTge7" target="_blank" rel="noopener" class="btn-action" style="margin-bottom: 15px;">
         <i class="fa-solid fa-map-location-dot"></i> Google Maps
       </a>
 
@@ -997,19 +1016,20 @@ footer {
         <img src="Media/Images/map.webp" alt="Peta Lokasi Pernikahan" id="location-map-img">
       </div>
 
-      <p class="event-location animate-target" id="location-address" style="font-size: 16px; font-weight: 600; margin-bottom: 0;">
+      <p class="event-location animate-target" id="location-address" style="margin-bottom: 0;">
         Kp. Pasir Angin, RT 02/RW 03, Desa Mekarwangi, Kec. Warungkondang, Kab. Cianjur.
       </p>
     </div>
   </section>
 
-  <!-- Gallery Center Section -->
+  <!-- Galeri Tengah -->
   <section class="gallery-center-section">
     <div class="gallery-center-box">
-      <img src="Media/Images/Countdown.webp" alt="Gallery Center" id="gallery-center-img">
+      <img src="Media/Images/Countdown.webp" alt="Galeri Center" id="gallery-center-img">
     </div>
   </section>
 
+  <!-- Hitung Mundur -->
   <section>
     <div class="countdown-title" id="countdown-heading">Menuju hari Pernikahan:</div>
 
@@ -1020,7 +1040,7 @@ footer {
       <div class="time-box"><span class="num" id="seconds">00</span><span class="label">Detik</span></div>
     </div>
 
-    <p style="font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; font-style: italic; margin-top: 20px;">
+    <p style="font-family: var(--font-paragraph); font-size: 16px; font-weight: 600; font-style: italic; margin-top: 20px;">
       "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."
     </p>
   </section>
@@ -1030,7 +1050,7 @@ footer {
     <h3 class="verse-title">Digital Gift</h3>
     <p class="verse-text">Doa Restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin memberi hadiah, kami sediakan fitur di bawah ini:</p>
 
-    <button class="btn-action" onclick="toggleGift()"><i class="fa-solid fa-gift"></i> Kirim Hadiah</button>
+    <button type="button" class="btn-action" onclick="toggleGift()"><i class="fa-solid fa-gift"></i> Kirim Hadiah</button>
 
     <div class="gift-box hidden" id="gift-container">
       <!-- Rekening 1 -->
@@ -1039,8 +1059,8 @@ footer {
           <i class="fa-solid fa-building-columns bca-logo-icon"></i> BANK BCA
         </div>
         <div class="account-number" id="account-1">3462440518</div>
-        <p style="font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Siti Aisyah</p>
-        <button class="btn-action" onclick="copyText('account-1')"><i class="fa-solid fa-copy"></i> Salin Rekening</button>
+        <p style="font-family: var(--font-paragraph); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Siti Aisyah</p>
+        <button type="button" class="btn-action" onclick="copyText('account-1')"><i class="fa-solid fa-copy"></i> Salin Rekening</button>
       </div>
 
       <!-- Rekening 2 -->
@@ -1049,8 +1069,8 @@ footer {
           <i class="fa-solid fa-building-columns bca-logo-icon"></i> BANK BCA
         </div>
         <div class="account-number" id="account-2">0381570184</div>
-        <p style="font-family: var(--font-gothic-readable); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Nurpallah</p>
-        <button class="btn-action" onclick="copyText('account-2')"><i class="fa-solid fa-copy"></i> Salin Rekening</button>
+        <p style="font-family: var(--font-paragraph); font-size: 16px; font-weight: 600; margin-bottom: 12px;">Nurpallah</p>
+        <button type="button" class="btn-action" onclick="copyText('account-2')"><i class="fa-solid fa-copy"></i> Salin Rekening</button>
       </div>
     </div>
   </section>
@@ -1099,97 +1119,134 @@ footer {
 
 </div>
 
-<!-- Lightbox Modal Screen -->
-<div class="lightbox-modal" id="lightbox-modal">
-  <div class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></div>
-  <button class="lightbox-btn lightbox-prev" onclick="changeImage(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-  <img src="" alt="Fullscreen Gallery" class="lightbox-content" id="lightbox-img">
-  <button class="lightbox-btn lightbox-next" onclick="changeImage(1)"><i class="fa-solid fa-chevron-right"></i></button>
+<!-- Lightbox Modal -->
+<div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Galeri foto">
+  <button type="button" class="lightbox-close" aria-label="Tutup" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+  <button type="button" class="lightbox-btn lightbox-prev" aria-label="Foto sebelumnya" onclick="changeImage(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+  <img alt="Tampilan penuh galeri" class="lightbox-content" id="lightbox-img">
+  <button type="button" class="lightbox-btn lightbox-next" aria-label="Foto berikutnya" onclick="changeImage(1)"><i class="fa-solid fa-chevron-right"></i></button>
 </div>
 
-<!-- JavaScript -->
 <script>
+"use strict";
+
+/* ========== Util ========== */
+function escapeHTML(str) {
+  return String(str ?? '').replace(/[&<>'"]/g, tag => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  }[tag] || tag));
+}
+
+/* ========== Preload gambar sebelum tombol "Buka Undangan" muncul ========== */
 function preloadAndMonitorImages() {
-  const imgElements = document.querySelectorAll('img');
-  const imageSources = Array.from(imgElements)
-    .map(img => img.src)
-    .filter(src => src !== '');
+  const urls = [...new Set(
+    [...document.querySelectorAll('img')].map(img => img.currentSrc || img.src).filter(Boolean)
+  )];
+  let loaded = 0;
 
-  let loadedCount = 0;
-  const totalImages = imageSources.length;
-
-  if (totalImages === 0) {
-    onAllAssetsLoaded();
-    return;
-  }
-
-  const onSingleImageComplete = () => {
-    loadedCount++;
-    if (loadedCount >= totalImages) {
-      onAllAssetsLoaded();
-    }
+  const finish = () => {
+    const loader = document.getElementById('welcome-loader');
+    const openBtn = document.getElementById('open-btn');
+    if (loader) loader.style.display = 'none';
+    if (openBtn) openBtn.classList.add('show-btn');
   };
 
-  imageSources.forEach(url => {
+  if (urls.length === 0) { finish(); return; }
+
+  const tick = () => {
+    loaded++;
+    if (loaded >= urls.length) finish();
+  };
+  urls.forEach(url => {
     const img = new Image();
-    img.onload = onSingleImageComplete;
-    img.onerror = onSingleImageComplete;
+    img.onload = tick;
+    img.onerror = tick;
     img.src = url;
   });
 
-  setTimeout(() => {
-    onAllAssetsLoaded();
-  }, 4000);
+  // Fallback: jangan menunggu selamanya jika ada gambar yang gagal dimuat.
+  setTimeout(finish, 4000);
 }
 
-function onAllAssetsLoaded() {
-  const loader = document.getElementById("welcome-loader");
-  const openBtn = document.getElementById("open-btn");
-
-  if (loader) loader.style.display = "none";
-  if (openBtn) openBtn.classList.add("show-btn");
+function openInvitation() {
+  document.getElementById('welcome-screen').classList.add('hide-welcome');
+  if (mainAudio) {
+    mainAudio.play()
+      .then(() => { playIcon.className = 'fa-solid fa-pause'; })
+      .catch(err => console.log('Audio play prevented:', err));
+  }
 }
 
-window.addEventListener('DOMContentLoaded', preloadAndMonitorImages);
+/* ========== Lightbox galeri ========== */
+const lightboxModal = document.getElementById('lightbox-modal');
+const lightboxImg = document.getElementById('lightbox-img');
+let galleryImages = [];
+let currentImageIndex = 0;
 
-const heroOverlay = document.getElementById("hero-overlay");
-const heroImg = document.getElementById("hero-img");
-const triggerPoint = 480 - 70 - 20;
+function openLightbox(index) {
+  if (!galleryImages.length) return;
+  currentImageIndex = index;
+  lightboxImg.src = galleryImages[currentImageIndex];
+  lightboxModal.classList.add('active', 'gallery-mode');
+}
 
-window.addEventListener("scroll", function() {
+function openSingleFullscreenImage(imageSrc) {
+  lightboxImg.src = imageSrc;
+  lightboxModal.classList.remove('gallery-mode');
+  lightboxModal.classList.add('active');
+}
+
+function closeLightbox() {
+  lightboxModal.classList.remove('active', 'gallery-mode');
+}
+
+function changeImage(step) {
+  if (!galleryImages.length) return;
+  currentImageIndex = (currentImageIndex + step + galleryImages.length) % galleryImages.length;
+  lightboxImg.src = galleryImages[currentImageIndex];
+}
+
+lightboxModal.addEventListener('click', e => {
+  if (e.target === lightboxModal) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && lightboxModal.classList.contains('active')) closeLightbox();
+});
+
+/* ========== Scroll: parallax hero + nav sticky + animasi saat terlihat ========== */
+const heroImg = document.getElementById('hero-img');
+const heroOverlay = document.getElementById('hero-overlay');
+const HERO_HEIGHT = 480;
+const OVERLAY_HEIGHT = 70;
+const OVERLAY_BOTTOM_GAP = 20;
+const triggerPoint = HERO_HEIGHT - OVERLAY_HEIGHT - OVERLAY_BOTTOM_GAP;
+
+window.addEventListener('scroll', () => {
   const scrolled = window.scrollY;
+  if (heroImg) heroImg.style.transform = `translateY(-${scrolled * 0.3}px)`;
+  if (heroOverlay) heroOverlay.classList.toggle('is-fixed', scrolled >= triggerPoint);
+}, { passive: true });
 
-  if (heroImg) {
-    heroImg.style.transform = `translateY(-${scrolled * 0.3}px)`;
+function setupAnimTargets() {
+  const targets = document.querySelectorAll('.animate-target');
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('animate-center'));
+    return;
   }
-
-  if (scrolled >= triggerPoint) {
-    heroOverlay.classList.add("is-fixed");
-  } else {
-    heroOverlay.classList.remove("is-fixed");
-  }
-});
-
-window.addEventListener("scroll", function() {
-  const animTargets = document.querySelectorAll('.animate-target');
-  const viewportCenter = window.innerHeight / 2;
-
-  animTargets.forEach(target => {
-    const rect = target.getBoundingClientRect();
-    const elementCenter = rect.top + (rect.height / 2);
-
-    if (Math.abs(elementCenter - viewportCenter) < 80) {
-      if (!target.classList.contains('animate-center')) {
-        target.classList.add('animate-center');
-        setTimeout(() => {
-          target.classList.remove('animate-center');
-        }, 800);
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.classList.contains('animate-center')) {
+        entry.target.classList.add('animate-center');
+        setTimeout(() => entry.target.classList.remove('animate-center'), 800);
       }
-    }
-  });
-});
+    });
+  }, { rootMargin: '-25% 0px -25% 0px' });
+  targets.forEach(el => observer.observe(el));
+}
 
-window.addEventListener('click', function(e) {
+/* ========== Hati melayang saat halaman diklik ========== */
+document.addEventListener('click', e => {
+  if (lightboxModal.classList.contains('active')) return;
   if (e.target.closest('button, a, input, textarea, select')) return;
 
   const heartCount = 5;
@@ -1197,262 +1254,172 @@ window.addEventListener('click', function(e) {
 
   for (let i = 0; i < heartCount; i++) {
     const heart = document.createElement('i');
-    const chosenSizeClass = sizeClasses[i % sizeClasses.length];
-    heart.className = `fa-solid fa-heart click-heart-burst ${chosenSizeClass}`;
-
+    heart.className = `fa-solid fa-heart click-heart-burst ${sizeClasses[i % sizeClasses.length]}`;
     heart.style.left = `${e.clientX}px`;
     heart.style.top = `${e.clientY}px`;
     heart.style.setProperty('--start-y', `${e.clientY}px`);
 
     const angle = (Math.PI * 2 / heartCount) * i + (Math.random() * 0.4 - 0.2);
     const distance = 30 + Math.random() * 25;
-
-    const tx = Math.cos(angle) * distance;
-    const ty = Math.sin(angle) * distance - 25;
-    const rot = (Math.random() - 0.5) * 80;
-
-    heart.style.setProperty('--tx', `${tx}px`);
-    heart.style.setProperty('--ty', `${ty}px`);
-    heart.style.setProperty('--rot', `${rot}deg`);
+    heart.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+    heart.style.setProperty('--ty', `${Math.sin(angle) * distance - 25}px`);
+    heart.style.setProperty('--rot', `${(Math.random() - 0.5) * 80}deg`);
 
     document.body.appendChild(heart);
-
-    setTimeout(() => {
-      heart.remove();
-    }, 3200);
+    setTimeout(() => heart.remove(), 3200);
   }
 });
 
-let galleryImages = [];
-let currentImageIndex = 0;
-
-window.addEventListener('DOMContentLoaded', () => {
-  const galleryGrid = document.getElementById('gallery-grid');
-
-  if (galleryGrid) {
-    const originalImgs = Array.from(galleryGrid.querySelectorAll('img'));
-    galleryImages = originalImgs.map(img => img.src);
-
-    originalImgs.forEach((img, index) => {
-      const clone = img.cloneNode(true);
-      clone.onclick = () => openLightbox(index);
-      galleryGrid.appendChild(clone);
-    });
-  }
-
-  const mapImg = document.getElementById('location-map-img');
-  if (mapImg) {
-    mapImg.addEventListener('click', function() {
-      openSingleFullscreenImage(this.src);
-    });
-  }
-
-  const centerImg = document.getElementById('gallery-center-img');
-  if (centerImg) {
-    centerImg.addEventListener('click', function() {
-      openSingleFullscreenImage(this.src);
-    });
-  }
-});
-
-function openLightbox(index) {
-  currentImageIndex = index;
-  const modal = document.getElementById("lightbox-modal");
-  const lightboxImg = document.getElementById("lightbox-img");
-
-  lightboxImg.src = galleryImages[currentImageIndex];
-  modal.classList.add("active");
-  document.querySelector(".lightbox-prev").style.display = "flex";
-  document.querySelector(".lightbox-next").style.display = "flex";
-}
-
-function openSingleFullscreenImage(imageSrc) {
-  const modal = document.getElementById("lightbox-modal");
-  const lightboxImg = document.getElementById("lightbox-img");
-
-  lightboxImg.src = imageSrc;
-  modal.classList.add("active");
-  document.querySelector(".lightbox-prev").style.display = "none";
-  document.querySelector(".lightbox-next").style.display = "none";
-}
-
-function closeLightbox() {
-  const modal = document.getElementById("lightbox-modal");
-  modal.classList.remove("active");
-}
-
-function changeImage(step) {
-  currentImageIndex += step;
-  if (currentImageIndex < 0) {
-    currentImageIndex = galleryImages.length - 1;
-  } else if (currentImageIndex >= galleryImages.length) {
-    currentImageIndex = 0;
-  }
-  document.getElementById("lightbox-img").src = galleryImages[currentImageIndex];
-}
-
-const mainAudio = document.getElementById("main-audio");
-const playIcon = document.getElementById("audio-play-icon");
-const audioSeek = document.getElementById("audio-seek");
-const currentTimeEl = document.getElementById("current-time");
-const durationTimeEl = document.getElementById("duration-time");
-const volumeSlider = document.getElementById("audio-volume");
-const volumeIcon = document.getElementById("audio-volume-icon");
-
-function openInvitation() {
-  const welcomeScreen = document.getElementById("welcome-screen");
-
-  welcomeScreen.classList.add("hide-welcome");
-  document.body.style.overflow = "auto";
-
-  if (mainAudio) {
-    mainAudio.play().then(() => {
-      playIcon.className = "fa-solid fa-pause";
-    }).catch(error => {
-      console.log("Audio play prevented:", error);
-    });
-  }
-}
+/* ========== Pemutar musik ========== */
+const mainAudio = document.getElementById('main-audio');
+const playIcon = document.getElementById('audio-play-icon');
+const audioSeek = document.getElementById('audio-seek');
+const currentTimeEl = document.getElementById('current-time');
+const durationTimeEl = document.getElementById('duration-time');
+const volumeSlider = document.getElementById('audio-volume');
+const volumeIcon = document.getElementById('audio-volume-icon');
 
 function togglePlayAudio() {
+  if (!mainAudio) return;
   if (mainAudio.paused) {
     mainAudio.play();
-    playIcon.className = "fa-solid fa-pause";
+    playIcon.className = 'fa-solid fa-pause';
   } else {
     mainAudio.pause();
-    playIcon.className = "fa-solid fa-play";
+    playIcon.className = 'fa-solid fa-play';
   }
 }
 
 function formatTime(seconds) {
+  if (isNaN(seconds)) return '00:00';
   const min = Math.floor(seconds / 60);
   const sec = Math.floor(seconds % 60);
-  return `${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
-}
-
-if (mainAudio) {
-  mainAudio.addEventListener("timeupdate", () => {
-    if (!isNaN(mainAudio.duration) && mainAudio.duration > 0) {
-      const progress = (mainAudio.currentTime / mainAudio.duration) * 100;
-      audioSeek.value = progress;
-      currentTimeEl.innerText = formatTime(mainAudio.currentTime);
-      durationTimeEl.innerText = formatTime(mainAudio.duration);
-    }
-  });
+  return `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
 }
 
 function seekAudio() {
-  if (mainAudio && !isNaN(mainAudio.duration)) {
-    const seekTo = (audioSeek.value / 100) * mainAudio.duration;
-    mainAudio.currentTime = seekTo;
+  if (mainAudio && !isNaN(mainAudio.duration) && mainAudio.duration > 0) {
+    mainAudio.currentTime = (audioSeek.value / 100) * mainAudio.duration;
   }
 }
 
 function changeVolume() {
-  if (!mainAudio) return;
+  if (!mainAudio || !volumeSlider) return;
   mainAudio.volume = volumeSlider.value / 100;
   if (mainAudio.volume === 0) {
-    volumeIcon.className = "fa-solid fa-volume-xmark";
+    volumeIcon.className = 'fa-solid fa-volume-xmark';
   } else if (mainAudio.volume < 0.5) {
-    volumeIcon.className = "fa-solid fa-volume-low";
+    volumeIcon.className = 'fa-solid fa-volume-low';
   } else {
-    volumeIcon.className = "fa-solid fa-volume-high";
+    volumeIcon.className = 'fa-solid fa-volume-high';
   }
 }
 
 function toggleMuteAudio() {
   if (!mainAudio) return;
   mainAudio.muted = !mainAudio.muted;
-  if (mainAudio.muted) {
-    volumeIcon.className = "fa-solid fa-volume-xmark";
-  } else {
-    changeVolume();
-  }
+  volumeIcon.className = mainAudio.muted
+    ? 'fa-solid fa-volume-xmark'
+    : (mainAudio.volume < 0.5 ? 'fa-solid fa-volume-low' : 'fa-solid fa-volume-high');
 }
 
+if (mainAudio) {
+  mainAudio.volume = volumeSlider ? volumeSlider.value / 100 : 1;
+  mainAudio.addEventListener('loadedmetadata', () => {
+    durationTimeEl.textContent = formatTime(mainAudio.duration);
+  });
+  mainAudio.addEventListener('timeupdate', () => {
+    if (!isNaN(mainAudio.duration) && mainAudio.duration > 0) {
+      audioSeek.value = (mainAudio.currentTime / mainAudio.duration) * 100;
+      currentTimeEl.textContent = formatTime(mainAudio.currentTime);
+      durationTimeEl.textContent = formatTime(mainAudio.duration);
+    }
+  });
+}
+
+/* ========== Amplop digital ========== */
 function toggleGift() {
-  const giftContainer = document.getElementById("gift-container");
-  giftContainer.classList.toggle("hidden");
+  document.getElementById('gift-container').classList.toggle('hidden');
 }
-
-const targetDate = new Date("Dec 26, 2026 09:00:00").getTime();
-
-const countdownFunction = setInterval(function() {
-  const now = new Date().getTime();
-  const distance = targetDate - now;
-
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-  document.getElementById("days").innerText = days < 10 ? "0" + days : days;
-  document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-  document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-  document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-
-  if (distance <= 0) {
-    clearInterval(countdownFunction);
-    document.getElementById("countdown-heading").innerText = "Acara sedang berlangsung";
-    document.querySelector(".countdown").innerHTML = "<div style='font-weight: bold; font-size: 18px; color: var(--accent-color);'>Selamat Atas Pernikahan Palah & Essy!</div>";
-  }
-}, 1000);
 
 function copyText(elementId) {
-  const textToCopy = document.getElementById(elementId).innerText;
+  const textToCopy = document.getElementById(elementId).innerText.trim();
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(textToCopy).then(() => {
-      alert("Nomor rekening berhasil disalin!");
-    }).catch(() => {
-      fallbackCopyText(textToCopy);
-    });
+    navigator.clipboard.writeText(textToCopy)
+      .then(() => alert('Nomor rekening berhasil disalin!'))
+      .catch(() => fallbackCopyText(textToCopy));
   } else {
     fallbackCopyText(textToCopy);
   }
 }
 
 function fallbackCopyText(text) {
-  const tempInput = document.createElement("input");
+  const tempInput = document.createElement('input');
   tempInput.value = text;
   document.body.appendChild(tempInput);
   tempInput.select();
-  document.execCommand("copy");
+  document.execCommand('copy');
   document.body.removeChild(tempInput);
-  alert("Nomor rekening berhasil disalin!");
+  alert('Nomor rekening berhasil disalin!');
 }
 
-const SHEETDB_API_URL = "https://sheetdb.io/api/v1/s46991m4ght6t";
+/* ========== Hitung mundur (Akad: 26 Desember 2026, 09:00 WIB) ========== */
+const targetDate = new Date(2026, 11, 26, 9, 0, 0).getTime();
+const countdownEl = document.querySelector('.countdown');
+const countdownHeading = document.getElementById('countdown-heading');
 
+const countdownFunction = setInterval(() => {
+  const distance = targetDate - Date.now();
+
+  if (distance <= 0) {
+    clearInterval(countdownFunction);
+    if (countdownHeading) countdownHeading.textContent = 'Acara sedang berlangsung';
+    if (countdownEl) {
+      countdownEl.innerHTML = "<div style='font-weight: bold; font-size: 18px; color: var(--accent-color);'>Selamat Atas Pernikahan Palah & Essy!</div>";
+    }
+    return;
+  }
+
+  const pad = val => String(val).padStart(2, '0');
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = pad(val);
+  };
+  set('days', Math.floor(distance / 86400000));
+  set('hours', Math.floor(distance % 86400000 / 3600000));
+  set('minutes', Math.floor(distance % 3600000 / 60000));
+  set('seconds', Math.floor(distance % 60000 / 1000));
+}, 1000);
+
+/* ========== RSVP & buku ucapan (SheetDB) ========== */
+const SHEETDB_API_URL = 'https://sheetdb.io/api/v1/s46991m4ght6t';
 const rsvpForm = document.getElementById('rsvp-form');
 const commentsList = document.getElementById('comments-list');
 
 async function loadComments() {
   try {
     const response = await fetch(SHEETDB_API_URL);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
     const data = await response.json();
 
-    commentsList.innerHTML = '';
-
-    data.reverse().forEach(item => {
+    commentsList.innerHTML = data.reverse().map(item => {
       const badgeClass = item.status === 'Hadir' ? 'badge-hadir' : 'badge-tidak';
-      const commentHTML = `
+      return `
         <div class="comment-card">
           <div class="comment-header">
             <span class="comment-author">${escapeHTML(item.nama)}</span>
             <span class="comment-badge ${badgeClass}">${escapeHTML(item.status)}</span>
           </div>
           <p class="comment-text">${escapeHTML(item.pesan)}</p>
-        </div>
-      `;
-      commentsList.innerHTML += commentHTML;
-    });
+        </div>`;
+    }).join('');
   } catch (error) {
     commentsList.innerHTML = '<p style="font-size:15px;">Belum ada ucapan atau gagal memuat data.</p>';
   }
 }
 
 if (rsvpForm) {
-  rsvpForm.addEventListener('submit', async function(e) {
+  rsvpForm.addEventListener('submit', async function (e) {
     e.preventDefault();
 
     const submitBtn = document.getElementById('btn-submit-rsvp');
@@ -1476,14 +1443,14 @@ if (rsvpForm) {
       });
 
       if (response.ok) {
-        alert("Terima kasih! Ucapan & konfirmasi Anda telah terkirim.");
+        alert('Terima kasih! Ucapan & konfirmasi Anda telah terkirim.');
         rsvpForm.reset();
         loadComments();
       } else {
-        alert("Gagal mengirim ucapan, coba lagi nanti.");
+        alert('Gagal mengirim ucapan, coba lagi nanti.');
       }
     } catch (err) {
-      alert("Terjadi kesalahan jaringan.");
+      alert('Terjadi kesalahan jaringan.');
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Ucapan';
@@ -1491,14 +1458,32 @@ if (rsvpForm) {
   });
 }
 
-function escapeHTML(str) {
-  return str ? str.replace(/[&<>'"]/g,
-    tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
-  ) : '';
-}
+/* ========== Inisialisasi satu kali saat DOM siap ========== */
+document.addEventListener('DOMContentLoaded', () => {
+  preloadAndMonitorImages();
+  setupAnimTargets();
+  changeVolume();
 
-// Menghapus logika pengecekan template yang redundan
-window.addEventListener('DOMContentLoaded', loadComments);
+  const galleryGrid = document.getElementById('gallery-grid');
+  if (galleryGrid) {
+    const originalImgs = [...galleryGrid.querySelectorAll('img')];
+    galleryImages = originalImgs.map(img => img.src);
+    // Duplikat gambar agar marquee bisa berputar mulus tanpa celah.
+    originalImgs.forEach((img, index) => {
+      const clone = img.cloneNode(true);
+      clone.onclick = () => openLightbox(index);
+      galleryGrid.appendChild(clone);
+    });
+  }
+
+  const mapImg = document.getElementById('location-map-img');
+  if (mapImg) mapImg.addEventListener('click', function () { openSingleFullscreenImage(this.src); });
+
+  const centerImg = document.getElementById('gallery-center-img');
+  if (centerImg) centerImg.addEventListener('click', function () { openSingleFullscreenImage(this.src); });
+
+  loadComments();
+});
 </script>
 </body>
 </html>
